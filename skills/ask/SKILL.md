@@ -22,9 +22,11 @@ Hard rules:
 - If the request genuinely needs a code change, state in one line what would change, then stop. Do not implement it.
 - If no question was given, ask what to explain and stop.
 
-Audience rules — write for someone who has never seen this codebase:
+Audience rules — write for someone who has never seen this codebase, following **ASD-STE100 (Simplified Technical English)**:
 - Start with the answer in one sentence, before any detail.
-- Plain language, short sentences. Define each term or acronym inline the first time it appears.
+- Use short, clear sentences (ideally ≤ 20–25 words) with one idea per sentence.
+- Use active voice, present-tense/imperative verbs, and consistent terminology (no synonyms for the same concept).
+- Define each term or acronym inline the first time it appears; avoid idioms, jargon, and filler words.
 - Explain why, not only what. One concrete example beats three abstractions.
 - Ground every claim in this repository: name the file and symbol with `path:line`. Mark anything you did not verify as unverified.
 

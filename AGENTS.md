@@ -36,3 +36,16 @@ Cross-agent configuration for Antigravity, Claude Code, Codex, OpenCode, Cursor,
 - Never run production builds, background dev servers, or live database mutations unless explicitly requested.
 - Clean up one-off temporary scripts before finishing.
 - Never push to remote repositories without an explicit request.
+
+### Linting & Code Smells
+- **Linter-First**: Always detect and run the project's configured linter/formatter before finishing:
+  - **TypeScript / JavaScript**: Prefer **Biome** (`biome check`) or **Oxlint** (`oxlint`) when configured (or ESLint/Prettier if already in the repo).
+  - **Python**: `ruff check` / `ruff format`
+  - **Rust**: `cargo clippy` / `cargo fmt --check`
+  - **Go**: `golangci-lint run` / `gofmt`
+  - **Nix**: `statix` / `nixfmt`
+- **Universal Code-Smell Guardrails** (especially when no linter is configured):
+  - Keep functions small, single-purpose, and shallowly nested (use early returns).
+  - Never duplicate logic; extract shared helpers or parameterize differences.
+  - Prefer `const` arrow functions or idiomatic declarations consistent with the repo's linter.
+  - Avoid dead code, unused imports, and overly clever abstractions.
