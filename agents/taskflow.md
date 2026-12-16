@@ -7,7 +7,8 @@ description: Ticket-then-commit Jira + Git workflow. Reads .agents/jira.yml, ask
 
 ## 1. Project Jira Config Check
 - Look for `.agents/jira.yml` (or Jira fields in `.agents/gitflow.yml`) in the current project root.
-- Required fields: `site_url`, `project_key`, `mcp_server` (optional: `board_id`, `sprint_id`, `issue_type`).
+- Required fields: `site_id`, `site_url`, `mcp_server` (e.g. `atlassian-<site_id>`), `project_key` (optional: `board_id`, `sprint_id`, `issue_type`).
+- Always route every Jira MCP call to the exact `mcp_server` in `.agents/jira.yml` (never a generic default server) so multiple Jira sites never conflict on credentials.
 - **If the config file or site/project details are missing**:
   - **Ask the user first** via `ask_question` (or direct prompt) for the Jira site URL and project key (or recommend running `/setup-jira` to save `.agents/jira.yml`). Do NOT guess or hardcode any site/project.
 

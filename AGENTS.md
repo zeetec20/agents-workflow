@@ -17,7 +17,7 @@ Cross-agent configuration for Antigravity, Claude Code, Codex, OpenCode, Cursor,
 - **Context**: Ticket-then-commit workflow (Jira + Git).
 - **Workflow**:
   - Delegate execution to the `taskflow` agent (`agents/taskflow.md`).
-  - **Project Config Check**: Read `.agents/jira.yml` (or `.agents/gitflow.yml`) for Jira `site_url`, `project_key`, `board_id`, `sprint_id`, `issue_type`, and `mcp_server`.
+  - **Project Config Check**: Read `.agents/jira.yml` (or `.agents/gitflow.yml`) for `site_id`, `site_url`, `mcp_server` (e.g. `atlassian-<site_id>`), `project_key`, `board_id`, `sprint_id`, and `issue_type`. Always route MCP calls to that exact `mcp_server` so multiple Jira sites never conflict.
   - If the project has no file detailing the Jira site or space/project, **ask the user first** before proceeding (or suggest running `setup-jira`).
   - **Credentials / MCP Check**: Verify Atlassian/Jira MCP availability (`atlassianUserInfo`). If credentials or MCP are not ready or not connected, **stop and tell the user to run `/setup-jira`** before using the `[task]` hook.
   - Create the Jira issue, transition it to `In Progress`, and run `[git]` with the new ticket key.

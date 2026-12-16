@@ -32,13 +32,16 @@ For **Cursor** / **Windsurf**, copy or symlink `AGENTS.md` to `.cursorrules` / `
 
 ## Project Jira/Confluence Config (`.agents/jira.yml`)
 
+Each project has its own `.agents/jira.yml` pinned to a unique `site_id` and `mcp_server` (e.g. `atlassian-<site_id>`) so multiple Jira/Confluence sites never share or conflict on credentials:
+
 ```yaml
-site_url: https://your-domain.atlassian.net
-mcp_server: atlassian
-project_key: PROJ
+site_id: acme
+site_url: https://acme.atlassian.net
+mcp_server: atlassian-acme
+project_key: ACME
 board_id: 1
 sprint_id: 1
 issue_type: Dev
-confluence_space_key: PROJ
+confluence_space_key: ACME
 confluence_parent_page_id: ""
 ```
