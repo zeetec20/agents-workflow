@@ -1,0 +1,5 @@
+base_branches: [main, master, develop]
+branch_on_base: false
+ticket_required: false
+branch_format: "{type}/{topic}"
+commit_format: "{type}({scope}): {summary}"

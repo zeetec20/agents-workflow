@@ -1,38 +1,44 @@
 # agent-workflows
 
-Cross-agent AI workflow, hooks, skills, and custom commands designed for global and project-level use across **Antigravity**, **Claude Code**, **Codex**, **OpenCode**, **Cursor**, and **Windsurf**.
+Cross-agent AI workflow, hooks, rules, skills, and custom commands designed for global and project-level use across **Antigravity**, **Claude Code**, **Codex**, **OpenCode**, **Cursor**, and **Windsurf**.
 
 ## Features
 
 - **`[git]`** — Structured, topic-grouped Git commit workflow (`agents/gitflow.md`).
-- **`[task]`** — Ticket-then-commit Jira + Git workflow (`agents/taskflow.md`). Reads `.agents/jira.yml`, asks for missing site/space/project details, and prompts directly if Jira credentials/MCP are missing.
+- **`[task]`** — Ticket-then-commit Jira + Git workflow (`agents/taskflow.md`). Reads `.agents/jira.yml`, asks first if site/project details are missing, and stops with `/setup-jira` if Jira credentials/MCP are not connected.
 - **`[docs]`** — Confluence-first documentation workflow (`agents/docsflow.md`). Creates or updates Confluence pages (and related project-local docs) based on your prompt.
-- **`setup-jira`** — Interactive command/skill (`commands/setup-jira.md`, `skills/setup-jira/SKILL.md`) to configure `.agents/jira.yml` and verify Atlassian MCP connectivity.
+- **`/setup-jira`** — Interactive command/skill (`commands/setup-jira.md`, `skills/setup-jira/SKILL.md`) to configure site-scoped `.agents/jira.yml` and verify Atlassian MCP connectivity.
+- **`/ask`** — Read-only code explanation (`commands/ask.md`, `skills/ask/SKILL.md`, `agents/ask.md`) formatted in **ASD-STE100 (Simplified Technical English)**.
+- **Linting & Code Smells** — Global rules (`AGENTS.md`, `rules/code-quality.md`) prioritizing Biome/Oxlint for TS/JS and idiomatic linters for Python, Rust, Go, and Nix.
 
 ## Installation
 
-Run the idempotent installer to symlink global rules, agents, skills, and commands:
+### 1. Symlink Installer (`install.sh`)
+Links individual agents, commands, rules, and skills into existing global directories without overwriting unrelated files:
 
 ```sh
-./install.sh --dry-run   # preview symlinks
-./install.sh             # apply symlinks
+./install.sh --dry-run             # preview global symlinks
+./install.sh                       # install globally
+./install.sh --project /path/repo  # install Cursor & Windsurf rules into a project
 ```
 
-### Supported Global Targets
+### Supported Targets
 
 | Agent | Linked Paths |
 | --- | --- |
-| **Universal (`.agents`)** | `~/.agents/{AGENTS.md,agents,commands,rules,skills}` |
-| **Antigravity** | `~/.gemini/{GEMINI.md,agents,commands,skills}` |
-| **Claude Code** | `~/.claude/{CLAUDE.md,agents,commands,skills}` |
+| **Universal (`.agents`)** | `~/.agents/{AGENTS.md,agents/*,commands/*,rules/*,skills/*}` |
+| **Antigravity** | `~/.gemini/{AGENTS.md,agents/*,commands/*,rules/*,skills/*}`, `~/.gemini/config/*`, `~/.gemini/antigravity-cli/*` |
+| **Claude Code** | `~/.claude/{CLAUDE.md,agents/*,commands/*,skills/*}` |
 | **Codex** | `~/.codex/AGENTS.md` |
 | **OpenCode** | `~/.config/opencode/AGENTS.md` |
+| **Cursor / Windsurf** | `./install.sh --project <dir>` (links `templates/cursor-agent-workflows.mdc` & `templates/.windsurfrules`) |
 
-For **Cursor** / **Windsurf**, copy or symlink `AGENTS.md` to `.cursorrules` / `.windsurfrules` in your project root (or use `templates/`).
+### 2. Nix Home Manager (`flake.nix`)
+Reusable directly from `~/.config` or any Home Manager configuration via `homeManagerModules.default` (`nix/home-module.nix`).
 
 ## Project Jira/Confluence Config (`.agents/jira.yml`)
 
-Each project has its own `.agents/jira.yml` pinned to a unique `site_id` and `mcp_server` (e.g. `atlassian-<site_id>`) so multiple Jira/Confluence sites never share or conflict on credentials:
+Each project has its own `.agents/jira.yml` pinned to a unique `site_id` and `mcp_server` (e.g. `atlassian-<site_id>`) so multiple Jira/Confluence sites never share or conflict on credentials (see `templates/jira.example.yml`):
 
 ```yaml
 site_id: acme

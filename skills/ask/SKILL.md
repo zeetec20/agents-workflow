@@ -8,7 +8,7 @@ This turn runs in ANSWER-ONLY mode for token optimization and read-only safety.
 Apply this to what the user asked for.
 
 Execution contract:
-- Delegate answering this question to the `ask` subagent via `invoke_subagent` (`TypeName: "ask"`, omitting `Model` so its configured `gemini-3.8-flash-medium` model applies) when available, or answer directly under the same read-only constraints.
+- When supported by the host agent runtime, you may delegate answering this question to the `ask` subagent (`agents/ask.md`); otherwise answer directly under the same read-only constraints.
 - Present the complete answer clearly to the user.
 
 Hard rules:

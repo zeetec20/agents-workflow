@@ -1,0 +1,5 @@
+Follow global workflows in ~/.agents/AGENTS.md:
+- [git]: Topic-grouped commits via ~/.agents/agents/gitflow.md; never `git add -A`; never push automatically.
+- [task]: Read .agents/jira.yml (ask first if missing); verify site-scoped mcp_server connectivity (tell user to run /setup-jira if not ready/connected); create Jira issue + In Progress + [git].
+- [docs]: Confluence-first documentation via ~/.agents/agents/docsflow.md using .agents/jira.yml; tell user to run /setup-jira if not connected; update related local docs if applicable.
+- Code Quality: Always run project linters (Biome/Oxlint for TS/JS, Ruff/Clippy/golangci-lint/statix for other languages) and avoid code smells (shallow nesting, early returns, no duplicate logic).

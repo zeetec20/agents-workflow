@@ -12,7 +12,7 @@ Jira Cloud has no Mermaid renderer. A ```mermaid fence is stored as an ADF `code
 ```bash
 export PUPPETEER_EXECUTABLE_PATH="${PUPPETEER_EXECUTABLE_PATH:-$(command -v google-chrome-stable || command -v google-chrome || command -v chromium)}"
 mkdir -p /tmp/jira-diagrams && cd /tmp/jira-diagrams
-mmdc -i flow.mmd -o stop-<KEY>-<slug>.png -b white -w 900
+mmdc -i flow.mmd -o <KEY>-<slug>.png -b white -w 900
 ```
 
 - `mmdc` is installed via Nix (`mermaid-cli`). Without `PUPPETEER_EXECUTABLE_PATH`, `mmdc` fails with `Could not find Chrome (ver. …)`.

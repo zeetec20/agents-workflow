@@ -1,0 +1,11 @@
+---
+description: Global agent workflows ([git], [task], [docs], /setup-jira, /ask) and linting discipline
+globs:
+alwaysApply: true
+---
+
+Follow the repository and global instructions in `AGENTS.md` (or `~/.agents/AGENTS.md`):
+- `[git]`: Run topic-grouped Git commits using `agents/gitflow.md`; never `git add -A` and never push automatically.
+- `[task]`: Read `.agents/jira.yml` (ask first if missing); verify `mcp_server` connectivity (`atlassianUserInfo`) and tell the user to run `/setup-jira` if not ready/connected; create Jira ticket, transition to `In Progress`, and commit via `[git]`.
+- `[docs]`: Confluence-first documentation workflow using `.agents/jira.yml` (`mcp_server`, `confluence_space_key`); tell the user to run `/setup-jira` if not connected; update related local docs if applicable.
+- Linting: Run the project's configured linter (Biome/Oxlint for TS/JS, Ruff for Python, Clippy for Rust, golangci-lint for Go, statix/nixfmt for Nix) before finishing.

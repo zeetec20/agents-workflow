@@ -1,0 +1,9 @@
+site_id: acme
+site_url: https://acme.atlassian.net
+mcp_server: atlassian-acme
+project_key: ACME
+board_id: 1
+sprint_id: 1
+issue_type: Dev
+confluence_space_key: ACME
+confluence_parent_page_id: ""
