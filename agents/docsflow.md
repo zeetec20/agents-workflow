@@ -11,7 +11,7 @@ description: Confluence-first documentation workflow ([docs]) that creates or up
 ## 2. Confluence Config & Credentials Check
 - Read `.agents/jira.yml` for `site_url`, `mcp_server`, `confluence_space_key`, and optional `confluence_parent_page_id`.
 - **If site or Confluence space details are missing**: Ask the user first via `ask_question` before proceeding (or suggest `/setup-jira`).
-- **If Atlassian/Confluence credentials or MCP are missing/unauthorized**: Ask the user directly for credentials or MCP setup.
+- **If Atlassian/Confluence credentials or MCP are not ready, not connected, or unauthorized**: Stop and tell the user to run `/setup-jira` before using the `[docs]` hook.
 
 ## 3. Update or Create Confluence Docs (Priority)
 - Search existing Confluence pages (`searchConfluence`) in `confluence_space_key` to avoid duplicates.

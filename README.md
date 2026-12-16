@@ -1,4 +1,4 @@
-# antigravity-workflow
+# agent-workflows
 
 Cross-agent AI workflow, hooks, skills, and custom commands designed for global and project-level use across **Antigravity**, **Claude Code**, **Codex**, **OpenCode**, **Cursor**, and **Windsurf**.
 

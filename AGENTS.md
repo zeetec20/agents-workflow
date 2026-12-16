@@ -19,7 +19,7 @@ Cross-agent configuration for Antigravity, Claude Code, Codex, OpenCode, Cursor,
   - Delegate execution to the `taskflow` agent (`agents/taskflow.md`).
   - **Project Config Check**: Read `.agents/jira.yml` (or `.agents/gitflow.yml`) for Jira `site_url`, `project_key`, `board_id`, `sprint_id`, `issue_type`, and `mcp_server`.
   - If the project has no file detailing the Jira site or space/project, **ask the user first** before proceeding (or suggest running `setup-jira`).
-  - **Credentials / MCP Check**: Verify Atlassian/Jira MCP availability (`atlassianUserInfo`). If credentials or MCP are missing/unauthorized, **ask the user directly** for credentials or setup guidance.
+  - **Credentials / MCP Check**: Verify Atlassian/Jira MCP availability (`atlassianUserInfo`). If credentials or MCP are not ready or not connected, **stop and tell the user to run `/setup-jira`** before using the `[task]` hook.
   - Create the Jira issue, transition it to `In Progress`, and run `[git]` with the new ticket key.
   - End with the issue URL, a one-line summary, and the manual `git push` command.
 
@@ -28,7 +28,7 @@ Cross-agent configuration for Antigravity, Claude Code, Codex, OpenCode, Cursor,
 - **Workflow**:
   - Delegate execution to the `docsflow` agent (`agents/docsflow.md`).
   - Prioritize creating or updating **Confluence** pages via Atlassian MCP (`createConfluenceContent` / `updateConfluenceContent`) based on the user's prompt.
-  - If `.agents/jira.yml` lacks Confluence `site_url` or `confluence_space_key`, **ask the user first**. If Atlassian credentials/MCP are missing, **ask directly**.
+  - If `.agents/jira.yml` lacks Confluence `site_url` or `confluence_space_key`, **ask the user first**. If Atlassian credentials/MCP are not ready or not connected, **stop and tell the user to run `/setup-jira`** before using the `[docs]` hook.
   - Update project-local docs (`README.md`, `docs/`, ADRs) as well when directly related to the prompt.
 
 ## 2. Code Quality & Verification Discipline

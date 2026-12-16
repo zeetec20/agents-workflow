@@ -13,8 +13,8 @@ description: Ticket-then-commit Jira + Git workflow. Reads .agents/jira.yml, ask
 
 ## 2. Credentials & MCP Check
 - Verify Atlassian/Jira MCP connectivity by calling `atlassianUserInfo` on the configured `mcp_server`.
-- **If Jira credentials or MCP server are missing, unconfigured, or unauthorized**:
-  - **Ask the user directly** for the required Jira credentials / API token or MCP server configuration before proceeding.
+- **If Jira credentials or MCP server are not ready, not connected, or unauthorized**:
+  - **Stop and tell the user to run `/setup-jira`** before using the `[task]` hook.
 
 ## 3. Create & Transition Ticket
 - Use `atlassianUserInfo` to get `accountId` for the assignee.
