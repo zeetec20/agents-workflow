@@ -1,6 +1,5 @@
-site_id: acme
 site_url: https://acme.atlassian.net
-mcp_server: atlassian-acme
+mcp_server: atlassian
 project_key: ACME
 board_id: 1
 sprint_id: 1

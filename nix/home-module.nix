@@ -11,7 +11,7 @@ let
 
   commandNames = [
     "ask"
-    "setup-jira"
+    "setup-atlassian"
   ];
 
   ruleNames = [
@@ -22,7 +22,7 @@ let
     "ask"
     "humanizer"
     "jira-mermaid-png"
-    "setup-jira"
+    "setup-atlassian"
   ];
 
   mkTargetEntries =

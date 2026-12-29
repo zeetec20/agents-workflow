@@ -5,9 +5,9 @@ Cross-agent AI workflow, hooks, rules, skills, and custom commands designed for 
 ## Features
 
 - **`[git]`** — Structured, topic-grouped Git commit workflow (`agents/gitflow.md`).
-- **`[task]`** — Ticket-then-commit Jira + Git workflow (`agents/taskflow.md`). Reads `.agents/jira.yml`, asks first if site/project details are missing, and stops with `/setup-jira` if Jira credentials/MCP are not connected.
+- **`[task]`** — Ticket-then-commit Jira + Git workflow (`agents/taskflow.md`). Reads `.agents/atlassian.yml` (or `.agents/jira.yml`), asks first if site/project details are missing, and stops with `/setup-atlassian` if project-scoped Atlassian credentials/MCP are not connected.
 - **`[docs]`** — Confluence-first documentation workflow (`agents/docsflow.md`). Creates or updates Confluence pages (and related project-local docs) based on your prompt.
-- **`/setup-jira`** — Interactive command/skill (`commands/setup-jira.md`, `skills/setup-jira/SKILL.md`) to configure site-scoped `.agents/jira.yml` and verify Atlassian MCP connectivity.
+- **`/setup-atlassian`** — One-shot or interactive command/skill (`commands/setup-atlassian.md`, `skills/setup-atlassian/SKILL.md`) to configure project-scoped Atlassian MCP (`.agents/plugins/atlassian/` + `.mcp.json`), repository-local OAuth credentials (`.agents/atlassian-auth/`), and `.agents/atlassian.yml` from a Jira/Confluence URL.
 - **`/ask`** — Read-only code explanation (`commands/ask.md`, `skills/ask/SKILL.md`, `agents/ask.md`) formatted in **ASD-STE100 (Simplified Technical English)**.
 - **Linting & Code Smells** — Global rules (`AGENTS.md`, `rules/code-quality.md`) prioritizing Biome/Oxlint for TS/JS and idiomatic linters for Python, Rust, Go, and Nix.
 
@@ -36,14 +36,21 @@ Links individual agents, commands, rules, and skills into existing global direct
 ### 2. Nix Home Manager (`flake.nix`)
 Reusable directly from `~/.config` or any Home Manager configuration via `homeManagerModules.default` (`nix/home-module.nix`).
 
-## Project Jira/Confluence Config (`.agents/jira.yml`)
+## Project Atlassian Config (`.agents/atlassian.yml`)
 
-Each project has its own `.agents/jira.yml` pinned to a unique `site_id` and `mcp_server` (e.g. `atlassian-<site_id>`) so multiple Jira/Confluence sites never share or conflict on credentials (see `templates/jira.example.yml`):
+Each repository has its own project-scoped `atlassian` MCP server (`.agents/plugins/atlassian/` for Antigravity, `.mcp.json` for OMP/Claude Code) and repository-local OAuth storage (`.agents/atlassian-auth/`, gitignored), so credentials never collide or leak globally.
+
+Run `/setup-atlassian` with a Jira or Confluence URL for zero-prompt setup:
+
+```sh
+/setup-atlassian https://acme.atlassian.net/jira/software/projects/ACME/boards/1?sprint=
+```
+
+Metadata saved in `.agents/atlassian.yml` (see `templates/atlassian.example.yml`):
 
 ```yaml
-site_id: acme
 site_url: https://acme.atlassian.net
-mcp_server: atlassian-acme
+mcp_server: atlassian
 project_key: ACME
 board_id: 1
 sprint_id: 1
