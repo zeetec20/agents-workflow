@@ -1,0 +1,5 @@
+base_branches: [main]
+branch_on_base: false
+ticket_required: false
+branch_format: "{type}/{topic}"
+commit_format: "{type}: {summary}"
